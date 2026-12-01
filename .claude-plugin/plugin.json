@@ -1,0 +1,10 @@
+{
+  "name": "xeneratorh",
+  "version": "1.0.0",
+  "description": "Create real videos (MP4, WebM, MOV with alpha, GIF) from HTML: reels, YouTube explainers, logo reveals, motion graphics and animated charts.",
+  "author": { "name": "ciroland", "url": "https://github.com/ciroland" },
+  "homepage": "https://github.com/ciroland/xeneratorh",
+  "repository": "https://github.com/ciroland/xeneratorh",
+  "license": "MIT",
+  "keywords": ["video", "html", "motion-graphics", "reels", "tiktok", "animation", "mp4", "skill"]
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="xen" content="width=1920, height=1080, fps=30, duration=7.5, background=#0e1116">
+<title>Xeneratorh — animated chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=block" rel="stylesheet">
+<style>
+  :root { --bg: #0e1116; --panel: #161b22; --ink: #f0f3f6; --muted: #8b949e; --grid: #262c36; --accent: #3fb6ff; --hi: #ffb020; }
+  #stage { font-family: Inter, system-ui, sans-serif; color: var(--ink); }
+  .bg { position: absolute; inset: 0; background: var(--bg); }
+  .scene { position: absolute; inset: 0; padding: 96px 160px 90px; display: flex; flex-direction: column; }
+
+  .eyebrow { font-weight: 700; font-size: 26px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-weight: 800; font-size: 72px; letter-spacing: -0.03em; margin: 16px 0 0; line-height: 1.05; }
+  .chart { position: relative; flex: 1; margin-top: 56px; margin-right: 500px; display: grid; grid-template-columns: 220px 1fr; row-gap: 26px; align-content: center; }
+  .label { font-weight: 500; font-size: 34px; color: var(--muted); display: flex; align-items: center; }
+  .track { position: relative; height: 72px; display: flex; align-items: center; }
+  .track::before { content: ""; position: absolute; inset: 0; border-radius: 14px; background: var(--panel); }
+  .fill { position: relative; height: 100%; border-radius: 14px; background: var(--accent); width: 0; }
+  .val { position: relative; margin-left: 22px; font-weight: 800; font-size: 40px; font-variant-numeric: tabular-nums; }
+  .row-hi .fill { background: var(--hi); }
+  .row-hi .label { color: var(--ink); font-weight: 700; }
+  .note { position: absolute; right: 160px; top: 300px; width: 420px; padding: 28px 32px; border-radius: 20px; background: rgba(255,176,32,.12);
+          border: 2px solid rgba(255,176,32,.5); font-size: 30px; line-height: 1.35; }
+  .note b { color: var(--hi); }
+  .source { font-size: 22px; color: var(--muted); margin-top: 24px; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="bg" data-bg></div>
+  <section class="scene" data-start="0">
+    <div class="eyebrow in-fade" style="--d: .1s">Survey 2026 · n = 4,200</div>
+    <h1 class="in-up" style="--d: .25s; --dist: 30px">Where people watch short videos</h1>
+    <div class="chart" id="chart"></div>
+    <div class="note in-left" style="--d: 3.4s">Vertical feeds now take <b>2 out of 3</b> minutes spent on short video.</div>
+    <div class="source in-fade" style="--d: 1s">Illustrative data. Replace with your own.</div>
+  </section>
+</main>
+<script src="xen.js"></script>
+<script>
+  // ---- data: edit freely ----
+  const data = [
+    { label: 'TikTok',    value: 41, hi: true },
+    { label: 'Reels',     value: 27 },
+    { label: 'Shorts',    value: 19 },
+    { label: 'Other',     value: 13 },
+  ];
+  const max = 50;            // value that fills 100% of the track (leave room for the number)
+  const start = 0.9;         // when the first bar starts (s)
+  const stagger = 0.22;      // delay between bars (s)
+  const dur = 1.4;           // bar grow duration (s)
+
+  const chart = document.getElementById('chart');
+  const rows = data.map((d, i) => {
+    chart.insertAdjacentHTML('beforeend', `
+      <div class="label in-right ${d.hi ? 'row-hi' : ''}" style="--d:${start + i * stagger - 0.15}s; --dist: 30px">${d.label}</div>
+      <div class="track in-fade ${d.hi ? 'row-hi' : ''}" style="--d:${start + i * stagger - 0.2}s"><div class="fill"></div><div class="val">0%</div></div>`);
+    const track = chart.lastElementChild;
+    return { ...d, i, fill: track.querySelector('.fill'), val: track.querySelector('.val') };
+  });
+
+  xen.onFrame((t) => {
+    for (const r of rows) {
+      const p = xen.progress(t, start + r.i * stagger, dur, 'outExpo');
+      r.fill.style.width = (r.value / max) * 100 * p + '%';
+      r.val.textContent = xen.format(r.value * p) + '%';
+    }
+  });
+</script>
+</body>
+</html>

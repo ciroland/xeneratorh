@@ -1,0 +1,18 @@
+{
+  "name": "xeneratorh",
+  "owner": { "name": "ciroland", "url": "https://github.com/ciroland" },
+  "metadata": {
+    "description": "Xeneratorh: make videos with HTML using Claude.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "xeneratorh",
+      "source": "./",
+      "description": "Create real videos (MP4, WebM, MOV with alpha, GIF) from HTML: reels, YouTube explainers, logo reveals, motion graphics and animated charts.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": ["video", "html", "animation", "reels", "motion-graphics"]
+    }
+  ]
+}

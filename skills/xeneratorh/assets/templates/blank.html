@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- width, height, fps, duration (seconds), background -->
+<meta name="xen" content="width=1920, height=1080, fps=30, duration=6, background=#0f0f14">
+<title>Xeneratorh — blank</title>
+<style>
+  #stage { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; }
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  h1 { font-size: 140px; margin: 0; letter-spacing: -0.03em; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <!-- data-start / data-end in seconds. Animation delays inside a scene are relative to its start. -->
+  <section class="scene out-fade" data-start="0" data-end="6" style="--out-at: 5.5s">
+    <h1 class="in-up" data-split="words" style="--d: .3s">Hello, video</h1>
+  </section>
+</main>
+<script src="xen.js"></script>
+</body>
+</html>
