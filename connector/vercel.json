@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/mcp" },
+    { "source": "/privacy", "destination": "/privacy.html" }
+  ],
+  "functions": {
+    "api/mcp.js": {
+      "maxDuration": 300,
+      "memory": 2048,
+      "includeFiles": "{content/**,node_modules/@sparticuz/chromium/bin/**,node_modules/ffmpeg-static/ffmpeg}"
+    },
+    "api/cleanup.js": { "maxDuration": 60 }
+  },
+  "crons": [{ "path": "/api/cleanup", "schedule": "17 4 * * *" }],
+  "headers": [
+    {
+      "source": "/api/mcp",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    }
+  ]
+}

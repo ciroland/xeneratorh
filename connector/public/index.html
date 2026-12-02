@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xeneratorh — videos con HTML para Claude</title>
+<meta name="description" content="Conector de Claude que convierte animaciones HTML en videos MP4, WebM, MOV y GIF: reels, explicativos, logos animados y gráficos.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%235b4bff'/><path d='M22 20l20 12-20 12z' fill='%23c6ff3d'/></svg>">
+<style>
+  :root { --bg: #0b0a14; --panel: #15131f; --ink: #f4f2ff; --muted: #a39fbd; --accent: #c6ff3d; --violet: #7b5cff; --line: #2a2738; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 72px 24px 96px; }
+  .logo { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+  .logo i { width: 34px; height: 34px; border-radius: 10px; background: var(--violet); display: grid; place-items: center; }
+  .logo i::after { content: ""; border-left: 12px solid var(--accent); border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 3px; }
+  h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1; letter-spacing: -.04em; margin: 48px 0 18px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: 20px; color: var(--muted); max-width: 640px; margin: 0; }
+  h2 { font-size: 24px; letter-spacing: -.02em; margin: 56px 0 14px; }
+  .url { display: flex; gap: 10px; align-items: center; margin-top: 30px; padding: 14px 14px 14px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+  .url code { flex: 1; font: 600 17px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--accent); overflow-wrap: anywhere; }
+  button { font: 600 15px system-ui, sans-serif; background: var(--accent); color: var(--bg); border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; }
+  ol { padding-left: 22px; margin: 0; } li { margin: 6px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card b { display: block; margin-bottom: 4px; }
+  .card span { color: var(--muted); font-size: 15px; }
+  .prompt { font-style: italic; color: var(--ink); }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+  footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"><i></i> Xeneratorh</div>
+  <h1>Videos con HTML,<br><em>hechos por Claude.</em></h1>
+  <p class="lead">Un conector para Claude que convierte animaciones HTML en videos reales: reels para TikTok, Reels y Shorts, explicativos para YouTube, logos animados y gráficos con datos. Exporta a MP4, WebM, MOV con transparencia o GIF.</p>
+
+  <div class="url"><code id="u">https://xeneratorh.vercel.app/mcp</code><button onclick="navigator.clipboard.writeText(document.getElementById('u').textContent);this.textContent='Copiado'">Copiar</button></div>
+
+  <h2>Cómo agregarlo a Claude</h2>
+  <ol>
+    <li>En claude.ai, ve a <b>Configuración → Conectores</b>.</li>
+    <li>Pulsa <b>Agregar conector personalizado</b> y pega la URL de arriba.</li>
+    <li>Abre un chat nuevo, activa Xeneratorh en el menú de herramientas y pide tu video.</li>
+  </ol>
+
+  <h2>Ejemplos</h2>
+  <div class="grid">
+    <div class="card"><b>Reel 9:16</b><span class="prompt">"Hazme un reel de 12 segundos con 3 tips para grabar con el celular, negro y amarillo."</span></div>
+    <div class="card"><b>Logo animado</b><span class="prompt">"Anima este logo con un reveal de 4 segundos y fondo transparente."</span></div>
+    <div class="card"><b>Gráfico animado</b><span class="prompt">"Video 16:9 con mis ventas por mes como barras animadas."</span></div>
+    <div class="card"><b>Intro de YouTube</b><span class="prompt">"Intro de 6 segundos para mi canal con mi nombre y esta música."</span></div>
+  </div>
+
+  <h2>Cómo funciona</h2>
+  <p class="muted">Claude escribe el video como una página HTML animada, revisa fotogramas clave con <code>preview_frames</code>, y este servicio lo renderiza fotograma a fotograma en la nube con Chrome y ffmpeg. Recibes un enlace de descarga que dura 7 días.</p>
+  <p class="muted">Servicio gratuito con límites: hasta 540 fotogramas (18 segundos a 30 fps), 1920×1080 o 1080×1920, y una cuota diaria compartida. Imágenes, fuentes y audio deben ser URLs públicas https.</p>
+  <p class="muted">¿Prefieres trabajar en tu computadora sin límites? Usa la skill de código abierto en <a href="https://github.com/ciroland/xeneratorh">github.com/ciroland/xeneratorh</a> (Claude Code: <code>npx skills add ciroland/xeneratorh</code>).</p>
+
+  <h2 lang="en">English</h2>
+  <p class="muted" lang="en">Xeneratorh is a Claude connector that turns HTML/CSS/JS animations into real video files (MP4, WebM, MOV with alpha, GIF). Add <code>https://xeneratorh.vercel.app/mcp</code> in Claude under Settings → Connectors → Add custom connector, then ask for a reel, explainer, logo reveal or animated chart.</p>
+
+  <footer>
+    <span>© 2026 ciroland · MIT</span>
+    <a href="/privacy">Privacidad / Privacy</a>
+    <a href="https://github.com/ciroland/xeneratorh">GitHub</a>
+    <a href="https://github.com/ciroland/xeneratorh/issues">Soporte / Support</a>
+  </footer>
+</main>
+<script>
+  // Show the real host if served from a custom domain.
+  if (location.hostname !== 'localhost') document.getElementById('u').textContent = location.origin + '/mcp';
+</script>
+</body>
+</html>

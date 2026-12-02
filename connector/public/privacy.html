@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Xeneratorh</title>
+<style>
+  body { margin: 0; background: #0b0a14; color: #f4f2ff; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 96px; }
+  h1 { font-size: 40px; letter-spacing: -.03em; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 36px 0 8px; }
+  p, li { color: #cfcbe3; }
+  a { color: #c6ff3d; }
+  .muted { color: #a39fbd; font-size: 14px; }
+  hr { border: 0; border-top: 1px solid #2a2738; margin: 48px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="muted">Xeneratorh connector · Last updated: December 1, 2026</p>
+
+  <p>Xeneratorh ("the service") is a free, open-source Model Context Protocol (MCP) server that renders HTML animations into video files for AI assistants such as Claude. This policy explains what data the service handles.</p>
+
+  <h2>No accounts, no personal data on purpose</h2>
+  <p>The service has no user accounts, no sign-in, no cookies and no analytics. It does not ask for, and is not designed to receive, personal information.</p>
+
+  <h2>Data the service processes</h2>
+  <ul>
+    <li><b>Compositions:</b> the HTML, CSS and JavaScript your assistant sends to the tools <code>preview_frames</code> and <code>render_video</code>, plus optional parameters (format, title, audio URL). They are processed only to produce the preview image or the video and are not kept after processing.</li>
+    <li><b>Remote assets:</b> images, fonts, video clips and audio referenced by public URLs in a composition are downloaded during rendering. Requests to private or local network addresses are blocked.</li>
+    <li><b>Rendered files:</b> finished videos and a short technical render log are stored on Vercel Blob at an unguessable URL, so anyone with the link can download them. They are deleted automatically after 7 days.</li>
+    <li><b>Usage counters:</b> an anonymous marker per render (no content, no identity) is stored to enforce the shared daily quota, and deleted after 7 days.</li>
+    <li><b>Infrastructure logs:</b> the hosting provider (Vercel) may record standard request metadata such as IP address, time and status codes, under <a href="https://vercel.com/legal/privacy-policy">Vercel's privacy policy</a>. Requests from Claude connectors usually come from Anthropic's servers rather than your device.</li>
+  </ul>
+
+  <h2>What we do not do</h2>
+  <p>We do not sell, share or use compositions or videos for advertising or model training, and we do not combine them with other data. Do not put sensitive personal information in compositions: rendered videos are accessible to anyone who has their link until they are deleted.</p>
+
+  <h2>Third parties</h2>
+  <p>Vercel (hosting and file storage). Remote asset hosts you reference (for example Google Fonts) receive the download requests made while rendering.</p>
+
+  <h2>Your choices</h2>
+  <p>You can stop using the service at any time by removing the connector in Claude. To request early deletion of a video, open an issue with its job ID at <a href="https://github.com/ciroland/xeneratorh/issues">github.com/ciroland/xeneratorh/issues</a>.</p>
+
+  <h2>Changes and contact</h2>
+  <p>Changes to this policy are published on this page. Questions: <a href="https://github.com/ciroland/xeneratorh/issues">GitHub issues</a>.</p>
+
+  <hr>
+  <h1 lang="es" style="font-size:30px">Política de privacidad (resumen en español)</h1>
+  <p lang="es">Xeneratorh no tiene cuentas, cookies ni analítica. El HTML que envía tu asistente se usa solo para generar la vista previa o el video y no se guarda. Los videos se guardan en Vercel Blob con un enlace imposible de adivinar (cualquiera con el enlace puede descargarlo) y se borran solos a los 7 días. Vercel puede registrar datos técnicos de las peticiones. No vendemos ni compartimos tus datos ni los usamos para entrenar modelos. No incluyas información personal sensible en tus videos. Contacto: <a href="https://github.com/ciroland/xeneratorh/issues">GitHub issues</a>.</p>
+  <p class="muted"><a href="/">← Xeneratorh</a></p>
+</main>
+</body>
+</html>

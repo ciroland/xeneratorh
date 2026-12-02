@@ -1,0 +1,24 @@
+{
+  "name": "xeneratorh-connector",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Remote MCP server (Claude connector) for Xeneratorh: make videos with HTML.",
+  "license": "MIT",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "dev": "node dev/server.mjs",
+    "test:client": "node dev/test-client.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@sparticuz/chromium": "^158.0.0",
+    "@vercel/blob": "^2.9.0",
+    "@vercel/functions": "^3.12.0",
+    "ffmpeg-static": "^5.3.0",
+    "mcp-handler": "^2.5.0",
+    "puppeteer-core": "^25.19.0",
+    "zod": "^4.6.7"
+  }
+}

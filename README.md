@@ -30,7 +30,19 @@ Todo queda en una carpeta editable: abres `index.html` en el navegador y lo ves 
 **Formatos:** 9:16 (TikTok, Reels, Shorts) · 16:9 (YouTube) · 1:1 · cualquier tamaño ·
 24–60 fps · MP4 H.264 · WebM · MOV ProRes 4444 con alfa · GIF · música o voz en off.
 
-## Instalación
+## Conector para claude.ai (sin instalar nada)
+
+En claude.ai ve a **Configuración → Conectores → Agregar conector personalizado** y pega:
+
+```
+https://xeneratorh.vercel.app/mcp
+```
+
+Claude escribe el video, revisa fotogramas clave y lo exporta en la nube; recibes un enlace de descarga
+(dura 7 días). Gratis con límites: hasta 540 fotogramas (18 s a 30 fps), 1080p, cuota diaria compartida.
+Código del servidor en [`connector/`](connector). Más info: [xeneratorh.vercel.app](https://xeneratorh.vercel.app).
+
+## Instalación de la skill (local, sin límites)
 
 Necesitas [Node.js](https://nodejs.org) 18 o superior. La primera vez que exportes un video se instalan
 solas las dependencias (puppeteer y ffmpeg) en `~/.xeneratorh` y se usa tu Chrome o Edge.
@@ -81,7 +93,9 @@ checks key frames visually, and renders it frame by frame with headless Chrome +
 - Output: MP4 (H.264), WebM (VP9, optional alpha), MOV (ProRes 4444 with alpha), GIF, with optional audio track.
 - Parallel rendering; dependencies install automatically on first run.
 
-**Install:** `/plugin marketplace add ciroland/xeneratorh` then `/plugin install xeneratorh@xeneratorh` in Claude Code,
+**Connector (claude.ai, nothing to install):** add `https://xeneratorh.vercel.app/mcp` under Settings → Connectors → Add custom connector.
+
+**Install the skill (local, no limits):** `/plugin marketplace add ciroland/xeneratorh` then `/plugin install xeneratorh@xeneratorh` in Claude Code,
 or `npx skills add ciroland/xeneratorh`, or copy `skills/xeneratorh` into `~/.claude/skills/`. Requires Node.js 18+.
 
 Then ask: *"Make a 15-second vertical reel announcing my course, black and yellow, with a countdown."*

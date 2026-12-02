@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="xen" content="width=1080, height=1920, fps=30, duration=10, background=#0b0a14">
+<title>Xeneratorh — vertical reel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0a14;
+    --ink: #f6f4ff;
+    --muted: #a7a2c4;
+    --accent: #c6ff3d;   /* highlight color */
+    --accent-2: #7b5cff; /* secondary glow */
+  }
+  #stage { font-family: "Inter Tight", system-ui, sans-serif; color: var(--ink); }
+
+  /* Persistent background (hidden automatically with --transparent) */
+  .bg { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, #1a1530 0%, var(--bg) 60%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(120px); opacity: .55; }
+  .blob.a { width: 760px; height: 760px; left: -220px; top: 180px; background: var(--accent-2); }
+  .blob.b { width: 620px; height: 620px; right: -200px; bottom: 260px; background: #ff3d8b; opacity: .35; --loop-dur: 7s; }
+  .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45)); }
+
+  /* Scenes fill the frame; content stays inside the vertical safe zone (top 11%, bottom 22%, right 14%) */
+  .scene { position: absolute; inset: 0; padding: 212px 150px 420px 70px; display: flex; flex-direction: column; justify-content: center; }
+
+  .pill { align-self: flex-start; font-weight: 700; font-size: 34px; letter-spacing: .08em; text-transform: uppercase;
+          padding: 14px 26px; border-radius: 999px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.16); color: var(--muted); }
+  .hook { font-weight: 900; font-size: 148px; line-height: .95; letter-spacing: -0.045em; margin: 40px 0 0; }
+  .hl { position: relative; display: inline-block; color: var(--bg); isolation: isolate; }
+  .hl::before { content: ""; position: absolute; inset: 6% -12px 2% -12px; background: var(--accent); border-radius: 18px; z-index: -1;
+                animation: xen-in-wipe .6s cubic-bezier(.65,0,.35,1) 1.25s both; }
+  .hl > span { position: relative; }
+
+  .big { font-weight: 900; font-size: 300px; line-height: 1; letter-spacing: -0.06em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .caption { font-weight: 500; font-size: 64px; line-height: 1.15; letter-spacing: -0.02em; margin-top: 18px; max-width: 820px; }
+  .caption b { color: var(--accent); font-weight: 700; }
+  .bar { height: 22px; border-radius: 99px; background: rgba(255,255,255,.1); margin-top: 60px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 87%; border-radius: inherit; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+
+  .cta-title { font-weight: 900; font-size: 170px; line-height: .92; letter-spacing: -0.05em; margin: 0; }
+  .cta { align-self: flex-start; margin-top: 70px; display: flex; align-items: center; gap: 22px; font-weight: 700; font-size: 52px;
+         padding: 30px 46px; border-radius: 999px; background: var(--accent); color: var(--bg); }
+  .arrow { display: inline-block; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="bg" data-bg>
+    <div class="blob a loop-drift"></div>
+    <div class="blob b loop-drift"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Scene 1 — hook (0–3.3s) -->
+  <section class="scene out-blur" data-start="0" data-end="3.3" style="--out-at: 2.9s; --out-dur: .4s">
+    <div class="pill in-up" style="--d: .1s">Tip #1</div>
+    <h1 class="hook">
+      <span class="in-rise" data-split="words" style="--d: .25s">Stop making</span><br>
+      <span class="hl"><span class="in-rise" data-split="words" style="--d: .7s">boring</span></span><br>
+      <span class="in-rise" data-split="words" style="--d: .95s">videos.</span>
+    </h1>
+  </section>
+
+  <!-- Scene 2 — stat (3.3–6.7s) -->
+  <section class="scene out-up" data-start="3.3" data-end="6.7" style="--out-at: 3s; --out-dur: .4s">
+    <div class="big in-pop" id="stat" style="--d: .05s">0%</div>
+    <p class="caption in-up" style="--d: .35s">of viewers decide in the <b>first 3 seconds</b> whether to keep watching.</p>
+    <div class="bar in-fade" style="--d: .5s"><i class="in-grow-x" style="--d: .6s; --dur: 1.6s"></i></div>
+  </section>
+
+  <!-- Scene 3 — CTA (6.7–10s) -->
+  <section class="scene" data-start="6.7" data-end="10">
+    <h2 class="cta-title">
+      <span class="in-mask" data-split="words" style="--d: .1s; --dur: .7s">Make it</span><br>
+      <span class="in-mask" data-split="words" style="--d: .35s; --dur: .7s">move.</span>
+    </h2>
+    <div class="cta in-pop" style="--d: .9s">Follow for more <span class="arrow"><span class="loop-float" style="display:inline-block; --loop-dur: .6s; --loop-d: 1.6s">→</span></span></div>
+  </section>
+</main>
+
+<script src="xen.js"></script>
+<script>
+  // Counter: 0 -> 87% during scene 2 (scene starts at 3.3s)
+  const stat = document.getElementById('stat');
+  xen.onFrame((t) => {
+    stat.textContent = xen.format(xen.range(t, 3.4, 1.4, 0, 87, 'outExpo')) + '%';
+  });
+</script>
+</body>
+</html>
